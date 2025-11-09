@@ -1,26 +1,85 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Project opinionated globals and utilities */
+:root{
+	--brand-500: #2563eb; /* blue-600-ish */
+	--brand-600: #1e40af;
+	--muted-700: #374151;
+	--muted-400: #9ca3af;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Container helper used throughout the app */
+.container-custom{
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 1.5rem; /* px-6 */
+	padding-right: 1.5rem;
+	max-width: 1200px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Section padding for consistent vertical rhythm */
+.section-padding{
+	padding-top: 4rem; /* py-16 */
+	padding-bottom: 4rem;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 768px){
+	.section-padding{
+		padding-top: 5rem; /* md:py-20 */
+		padding-bottom: 5rem;
+	}
 }
+
+/* Primary button style used in multiple places */
+.btn-primary{
+	background-color: #ffffff;
+	color: var(--brand-500);
+	font-weight: 600;
+	border-radius: 0.5rem; /* rounded-lg */
+	padding: 0.75rem 1.5rem; /* py-3 px-6 */
+	display: inline-block;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+	transition: box-shadow 150ms ease, transform 150ms ease;
+}
+.btn-primary:hover{
+	box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+	transform: translateY(-2px);
+}
+
+/* Accessible focus outlines */
+:focus-visible{
+	outline: 3px solid rgba(37,99,235,0.18);
+	outline-offset: 3px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce){
+	*{transition-duration:0.01ms!important; animation-duration:0.01ms!important;}
+}
+
+/* Small tweaks for dark mode base elements */
+@media (prefers-color-scheme: dark){
+	:root{
+		--brand-500: #60a5fa;
+	}
+}
+
+/* Utility: small pill used in lists */
+.pill{
+	display: inline-block;
+	padding: 0.25rem 0.75rem; /* px-3 py-1 */
+	border-radius: 9999px;
+	font-size: 0.875rem; /* text-sm */
+	background-color: #f3f4f6; /* gray-100 */
+	color: #1f2937; /* gray-800 */
+}
+
+/* dark mode variant for pill */
+.dark .pill{
+	background-color: #374151; /* gray-700 */
+	color: #e5e7eb; /* gray-200 */
+}
+
+/* End of project globals */
